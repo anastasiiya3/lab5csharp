@@ -1,0 +1,741 @@
+using System;
+
+namespace LabWork5_Task1_2
+{
+    // Абстрактний базовий клас Товар
+    abstract class Tovar : IComparable<Tovar>
+    {
+        private string name;
+        private double price;
+
+        public string Name
+        {
+            get { return name; }
+            set { name = value; }
+        }
+
+        public double Price
+        {
+            get { return price; }
+            set { price = value; }
+        }
+
+        // Конструктор без параметрів
+        public Tovar()
+        {
+            name = "Невідомо";
+            price = 0;
+            Console.WriteLine("Викликано конструктор Tovar() без параметрів");
+        }
+
+        // Конструктор з параметрами
+        public Tovar(string name, double price)
+        {
+            this.name = name;
+            this.price = price;
+            Console.WriteLine($"Викликано конструктор Tovar(name, price): {name}, {price} грн");
+        }
+
+        // Конструктор копіювання
+        public Tovar(Tovar other)
+        {
+            name = other.name;
+            price = other.price;
+            Console.WriteLine($"Викликано конструктор копіювання Tovar: {name}");
+        }
+
+        // Деструктор
+        ~Tovar()
+        {
+            Console.WriteLine($"Викликано деструктор Tovar: {name}");
+        }
+
+        // Віртуальний метод Show()
+        public virtual void Show()
+        {
+            Console.WriteLine($"Товар: {name}, Ціна: {price} грн");
+        }
+
+        // Реалізація порівняння для сортування за ціною
+        public int CompareTo(Tovar other)
+        {
+            return this.price.CompareTo(other.price);
+        }
+    }
+
+    // Похідний клас Продукт
+    class Product : Tovar
+    {
+        private string expirationDate;
+
+        public string ExpirationDate
+        {
+            get { return expirationDate; }
+            set { expirationDate = value; }
+        }
+
+        // Конструктор без параметрів
+        public Product() : base()
+        {
+            expirationDate = "н/д";
+            Console.WriteLine("Викликано конструктор Product() без параметрів");
+        }
+
+        // Конструктор з параметрами
+        public Product(string name, double price, string expirationDate) : base(name, price)
+        {
+            this.expirationDate = expirationDate;
+            Console.WriteLine($"Викликано конструктор Product(name, price, expirationDate): {name}, {expirationDate}");
+        }
+
+        // Конструктор копіювання
+        public Product(Product other) : base(other)
+        {
+            expirationDate = other.expirationDate;
+            Console.WriteLine($"Викликано конструктор копіювання Product: {other.Name}");
+        }
+
+        // Деструктор
+        ~Product()
+        {
+            Console.WriteLine($"Викликано деструктор Product: {Name}");
+        }
+
+        // Перевизначений метод Show()
+        public override void Show()
+        {
+            Console.WriteLine($"Продукт: {Name}, Ціна: {Price} грн, Термін придатності: {expirationDate}");
+        }
+    }
+
+    // Похідний клас Молочний продукт
+    class MilkProduct : Product
+    {
+        private double fatContent;
+
+        public double FatContent
+        {
+            get { return fatContent; }
+            set { fatContent = value; }
+        }
+
+        // Конструктор без параметрів
+        public MilkProduct() : base()
+        {
+            fatContent = 0;
+            Console.WriteLine("Викликано конструктор MilkProduct() без параметрів");
+        }
+
+        // Конструктор з параметрами
+        public MilkProduct(string name, double price, string expirationDate, double fatContent)
+            : base(name, price, expirationDate)
+        {
+            this.fatContent = fatContent;
+            Console.WriteLine($"Викликано конструктор MilkProduct(name, price, expirationDate, fatContent): {name}, жирність {fatContent}%");
+        }
+
+        // Конструктор копіювання
+        public MilkProduct(MilkProduct other) : base(other)
+        {
+            fatContent = other.fatContent;
+            Console.WriteLine($"Викликано конструктор копіювання MilkProduct: {other.Name}");
+        }
+
+        // Деструктор
+        ~MilkProduct()
+        {
+            Console.WriteLine($"Викликано деструктор MilkProduct: {Name}");
+        }
+
+        // Перевизначений метод Show()
+        public override void Show()
+        {
+            Console.WriteLine($"Молочний продукт: {Name}, Ціна: {Price} грн, Термін: {ExpirationDate}, Жирність: {fatContent}%");
+        }
+    }
+
+    // Похідний клас Іграшка
+    class Toy : Tovar
+    {
+        private string material;
+
+        public string Material
+        {
+            get { return material; }
+            set { material = value; }
+        }
+
+        // Конструктор без параметрів
+        public Toy() : base()
+        {
+            material = "пластик";
+            Console.WriteLine("Викликано конструктор Toy() без параметрів");
+        }
+
+        // Конструктор з параметрами
+        public Toy(string name, double price, string material) : base(name, price)
+        {
+            this.material = material;
+            Console.WriteLine($"Викликано конструктор Toy(name, price, material): {name}, {material}");
+        }
+
+        // Конструктор копіювання
+        public Toy(Toy other) : base(other)
+        {
+            material = other.material;
+            Console.WriteLine($"Викликано конструктор копіювання Toy: {other.Name}");
+        }
+
+        // Деструктор
+        ~Toy()
+        {
+            Console.WriteLine($"Викликано деструктор Toy: {Name}");
+        }
+
+        // Перевизначений метод Show()
+        public override void Show()
+        {
+            Console.WriteLine($"Іграшка: {Name}, Ціна: {Price} грн, Матеріал: {material}");
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.OutputEncoding = System.Text.Encoding.UTF8;
+            Console.WriteLine("=".PadRight(60, '='));
+            Console.WriteLine("ЛАБОРАТОРНА РОБОТА №5 - ЗАВДАННЯ 1 ТА 2");
+            Console.WriteLine("=".PadRight(60, '='));
+            Console.WriteLine();
+
+            Console.WriteLine("--- ДЕМОНСТРАЦІЯ КОНСТРУКТОРІВ ТА ДЕСТРУКТОРІВ ---");
+            Console.WriteLine();
+
+            // Створення масиву об'єктів
+            Tovar[] tovars = new Tovar[8];
+
+            Console.WriteLine(">>> Створення об'єктів MilkProduct:");
+            tovars[0] = new MilkProduct("Молоко", 32.5, "2025-05-01", 2.5);
+            Console.WriteLine();
+
+            tovars[1] = new MilkProduct("Сир", 120.0, "2025-04-28", 9.0);
+            Console.WriteLine();
+
+            Console.WriteLine(">>> Створення об'єктів Toy:");
+            tovars[2] = new Toy("Лялька", 450.0, "текстиль");
+            Console.WriteLine();
+
+            tovars[3] = new Toy("Машинка", 299.9, "метал");
+            Console.WriteLine();
+
+            Console.WriteLine(">>> Створення об'єктів Product:");
+            tovars[4] = new Product("Хліб", 22.0, "2025-04-26");
+            Console.WriteLine();
+
+            tovars[5] = new Product("Кефір", 28.0, "2025-04-30");
+            Console.WriteLine();
+
+            Console.WriteLine(">>> Створення об'єктів за допомогою конструктора копіювання:");
+            tovars[6] = new MilkProduct((MilkProduct)tovars[0]);
+            Console.WriteLine();
+
+            tovars[7] = new Toy((Toy)tovars[2]);
+            Console.WriteLine();
+
+            Console.WriteLine();
+            Console.WriteLine("--- ВИВЕДЕННЯ ВСІХ ТОВАРІВ ДО СОРТУВАННЯ ---");
+            Console.WriteLine(new string('-', 60));
+            foreach (var item in tovars)
+            {
+                item.Show();
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("--- СОРТУВАННЯ МАСИВУ ЗА ЦІНОЮ ---");
+            Array.Sort(tovars);
+            Console.WriteLine();
+
+            Console.WriteLine("--- ВИВЕДЕННЯ ВСІХ ТОВАРІВ ПІСЛЯ СОРТУВАННЯ ---");
+            Console.WriteLine(new string('-', 60));
+            foreach (var item in tovars)
+            {
+                item.Show();
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("--- ПОЛІМОРФНИЙ ВИКЛИК МЕТОДУ SHOW() ---");
+            Console.WriteLine(new string('-', 60));
+            for (int i = 0; i < tovars.Length; i++)
+            {
+                Console.Write($"[{i}] ");
+                tovars[i].Show();
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("Натисніть Enter для завершення...");
+            Console.ReadLine();
+        }
+    }
+} 
+using System;
+
+namespace LabWork5_Task3
+{
+    // Абстрактний базовий клас Клієнт
+    abstract class Client
+    {
+        protected string lastName;
+        protected DateTime startDate;
+
+        public string LastName
+        {
+            get { return lastName; }
+            set { lastName = value; }
+        }
+
+        public DateTime StartDate
+        {
+            get { return startDate; }
+            set { startDate = value; }
+        }
+
+        public Client(string lastName, DateTime startDate)
+        {
+            this.lastName = lastName;
+            this.startDate = startDate;
+        }
+
+        public abstract void ShowInfo();
+        public abstract bool MatchesDate(DateTime date);
+    }
+
+    // Клас Вкладник
+    class Depositor : Client
+    {
+        private double depositAmount;
+        private double interestRate;
+
+        public double DepositAmount
+        {
+            get { return depositAmount; }
+            set { depositAmount = value; }
+        }
+
+        public double InterestRate
+        {
+            get { return interestRate; }
+            set { interestRate = value; }
+        }
+
+        public Depositor(string lastName, DateTime openDate, double amount, double rate)
+            : base(lastName, openDate)
+        {
+            depositAmount = amount;
+            interestRate = rate;
+        }
+
+        public Depositor(Depositor other) : base(other.lastName, other.startDate)
+        {
+            depositAmount = other.depositAmount;
+            interestRate = other.interestRate;
+        }
+
+        public override void ShowInfo()
+        {
+            Console.WriteLine($"┌─────────────────────────────────────────");
+            Console.WriteLine($"│ ВКЛАДНИК");
+            Console.WriteLine($"│ Прізвище: {lastName}");
+            Console.WriteLine($"│ Дата відкриття внеску: {startDate:dd.MM.yyyy}");
+            Console.WriteLine($"│ Розмір внеску: {depositAmount:F2} грн");
+            Console.WriteLine($"│ Відсоток по внеску: {interestRate}%");
+            Console.WriteLine($"└─────────────────────────────────────────");
+        }
+
+        public override bool MatchesDate(DateTime date)
+        {
+            return startDate.Date == date.Date;
+        }
+    }
+
+    // Клас Кредитор
+    class Creditor : Client
+    {
+        private double creditAmount;
+        private double interestRate;
+        private double debtBalance;
+
+        public double CreditAmount
+        {
+            get { return creditAmount; }
+            set { creditAmount = value; }
+        }
+
+        public double InterestRate
+        {
+            get { return interestRate; }
+            set { interestRate = value; }
+        }
+
+        public double DebtBalance
+        {
+            get { return debtBalance; }
+            set { debtBalance = value; }
+        }
+
+        public Creditor(string lastName, DateTime issueDate, double amount, double rate, double debt)
+            : base(lastName, issueDate)
+        {
+            creditAmount = amount;
+            interestRate = rate;
+            debtBalance = debt;
+        }
+
+        public Creditor(Creditor other) : base(other.lastName, other.startDate)
+        {
+            creditAmount = other.creditAmount;
+            interestRate = other.interestRate;
+            debtBalance = other.debtBalance;
+        }
+
+        public override void ShowInfo()
+        {
+            Console.WriteLine($"┌─────────────────────────────────────────");
+            Console.WriteLine($"│ КРЕДИТОР");
+            Console.WriteLine($"│ Прізвище: {lastName}");
+            Console.WriteLine($"│ Дата видачі кредиту: {startDate:dd.MM.yyyy}");
+            Console.WriteLine($"│ Розмір кредиту: {creditAmount:F2} грн");
+            Console.WriteLine($"│ Відсоток по кредиту: {interestRate}%");
+            Console.WriteLine($"│ Остача боргу: {debtBalance:F2} грн");
+            Console.WriteLine($"└─────────────────────────────────────────");
+        }
+
+        public override bool MatchesDate(DateTime date)
+        {
+            return startDate.Date == date.Date;
+        }
+    }
+
+    // Клас Організація
+    class Organization : Client
+    {
+        private string organizationName;
+        private string accountNumber;
+        private double accountBalance;
+
+        public string OrganizationName
+        {
+            get { return organizationName; }
+            set { organizationName = value; }
+        }
+
+        public string AccountNumber
+        {
+            get { return accountNumber; }
+            set { accountNumber = value; }
+        }
+
+        public double AccountBalance
+        {
+            get { return accountBalance; }
+            set { accountBalance = value; }
+        }
+
+        public Organization(string name, DateTime openDate, string accNumber, double balance)
+            : base(name, openDate)
+        {
+            organizationName = name;
+            accountNumber = accNumber;
+            accountBalance = balance;
+        }
+
+        public Organization(Organization other) : base(other.organizationName, other.startDate)
+        {
+            organizationName = other.organizationName;
+            accountNumber = other.accountNumber;
+            accountBalance = other.accountBalance;
+        }
+
+        public override void ShowInfo()
+        {
+            Console.WriteLine($"┌─────────────────────────────────────────");
+            Console.WriteLine($"│ ОРГАНІЗАЦІЯ");
+            Console.WriteLine($"│ Назва: {organizationName}");
+            Console.WriteLine($"│ Дата відкриття рахунку: {startDate:dd.MM.yyyy}");
+            Console.WriteLine($"│ Номер рахунку: {accountNumber}");
+            Console.WriteLine($"│ Сума на рахунку: {accountBalance:F2} грн");
+            Console.WriteLine($"└─────────────────────────────────────────");
+        }
+
+        public override bool MatchesDate(DateTime date)
+        {
+            return startDate.Date == date.Date;
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.OutputEncoding = System.Text.Encoding.UTF8;
+            Console.WriteLine("=".PadRight(60, '='));
+            Console.WriteLine("ЛАБОРАТОРНА РОБОТА №5 - ЗАВДАННЯ 3");
+            Console.WriteLine("=".PadRight(60, '='));
+            Console.WriteLine();
+
+            // Створення бази (масиву) клієнтів
+            Client[] clients = new Client[6];
+
+            clients[0] = new Depositor("Петренко", new DateTime(2024, 1, 15), 10000.00, 12.5);
+            clients[1] = new Creditor("Сидоренко", new DateTime(2023, 5, 20), 5000.00, 18.0, 2000.00);
+            clients[2] = new Organization("Київстар", new DateTime(2024, 3, 10), "UA1234567890", 500000.00);
+            clients[3] = new Depositor("Коваленко", new DateTime(2024, 3, 10), 20000.00, 11.0);
+            clients[4] = new Creditor("Іваненко", new DateTime(2022, 11, 1), 3000.00, 20.0, 500.00);
+            clients[5] = new Organization("Нова Пошта", new DateTime(2024, 3, 10), "UA0987654321", 1200000.00);
+
+            Console.WriteLine("--- ПОВНА ІНФОРМАЦІЯ ПРО ВСІХ КЛІЄНТІВ БАНКУ ---");
+            Console.WriteLine(new string('-', 60));
+
+            for (int i = 0; i < clients.Length; i++)
+            {
+                Console.WriteLine($"Клієнт #{i + 1}:");
+                clients[i].ShowInfo();
+                Console.WriteLine();
+            }
+
+            // Пошук клієнтів за заданою датою
+            DateTime searchDate = new DateTime(2024, 3, 10);
+            Console.WriteLine(new string('=', 60));
+            Console.WriteLine($"--- ПОШУК КЛІЄНТІВ, ЩО ПОЧАЛИ СПІВПРАЦЮ {searchDate:dd.MM.yyyy} ---");
+            Console.WriteLine(new string('-', 60));
+
+            bool found = false;
+            foreach (var client in clients)
+            {
+                if (client.MatchesDate(searchDate))
+                {
+                    client.ShowInfo();
+                    Console.WriteLine();
+                    found = true;
+                }
+            }
+
+            if (!found)
+            {
+                Console.WriteLine($"Клієнтів, які почали співпрацю {searchDate:dd.MM.yyyy}, не знайдено.");
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("Натисніть Enter для завершення...");
+            Console.ReadLine();
+        }
+    }
+}
+using System;
+
+namespace LabWork5_Task4
+{
+    // Запечатаний (sealed) частковий клас - Частина 1 (оголошення)
+    public sealed partial class MyProduct
+    {
+        private string name;
+        private double price;
+        private string manufacturer;
+        private string category;
+
+        public string Name
+        {
+            get { return name; }
+            set { name = value; }
+        }
+
+        public double Price
+        {
+            get { return price; }
+            set { price = value; }
+        }
+
+        public string Manufacturer
+        {
+            get { return manufacturer; }
+            set { manufacturer = value; }
+        }
+
+        public string Category
+        {
+            get { return category; }
+            set { category = value; }
+        }
+
+        public partial void Show();
+        public partial void DisplayInfo();
+        public partial void Print();
+        public partial void ShowFullInfo();
+    }
+
+    // Запечатаний (sealed) частковий клас - Частина 2 (реалізація)
+    public sealed partial class MyProduct
+    {
+        // Конструктор без параметрів
+        public MyProduct()
+        {
+            name = "Невідомий товар";
+            price = 0;
+            manufacturer = "Невідомий виробник";
+            category = "Без категорії";
+            Console.WriteLine("[CONSTRUCTOR] Викликано конструктор MyProduct() без параметрів");
+        }
+
+        // Конструктор з двома параметрами
+        public MyProduct(string name, double price)
+        {
+            this.name = name;
+            this.price = price;
+            this.manufacturer = "Невідомий виробник";
+            this.category = "Без категорії";
+            Console.WriteLine($"[CONSTRUCTOR] Викликано конструктор MyProduct(name, price): {name}, {price} грн");
+        }
+
+        // Конструктор з трьома параметрами
+        public MyProduct(string name, double price, string manufacturer)
+        {
+            this.name = name;
+            this.price = price;
+            this.manufacturer = manufacturer;
+            this.category = "Без категорії";
+            Console.WriteLine($"[CONSTRUCTOR] Викликано конструктор MyProduct(name, price, manufacturer): {name}, {manufacturer}");
+        }
+
+        // Конструктор з чотирма параметрами
+        public MyProduct(string name, double price, string manufacturer, string category)
+        {
+            this.name = name;
+            this.price = price;
+            this.manufacturer = manufacturer;
+            this.category = category;
+            Console.WriteLine($"[CONSTRUCTOR] Викликано конструктор MyProduct(name, price, manufacturer, category): {name}, {category}");
+        }
+
+        // Конструктор копіювання
+        public MyProduct(MyProduct other)
+        {
+            name = other.name;
+            price = other.price;
+            manufacturer = other.manufacturer;
+            category = other.category;
+            Console.WriteLine($"[CONSTRUCTOR] Викликано конструктор копіювання MyProduct: {other.name}");
+        }
+
+        // Деструктор
+        ~MyProduct()
+        {
+            Console.WriteLine($"[DESTRUCTOR] Викликано деструктор MyProduct: {name}");
+        }
+
+        public partial void Show()
+        {
+            Console.WriteLine($"Товар: {name}, Ціна: {price:F2} грн");
+        }
+
+        public partial void DisplayInfo()
+        {
+            Console.WriteLine($"=== ІНФОРМАЦІЯ ПРО ТОВАР ===");
+            Console.WriteLine($"Назва: {name}");
+            Console.WriteLine($"Ціна: {price:F2} грн");
+            Console.WriteLine($"Виробник: {manufacturer}");
+            Console.WriteLine($"Категорія: {category}");
+            Console.WriteLine("==============================");
+        }
+
+        public partial void Print()
+        {
+            Console.WriteLine($"\"{name}\" - {price:F2} грн ({manufacturer})");
+        }
+
+        public partial void ShowFullInfo()
+        {
+            Console.WriteLine(new string('─', 50));
+            Console.WriteLine($"│ {name.PadRight(46)} │");
+            Console.WriteLine(new string('─', 50));
+            Console.WriteLine($"│ Ціна:        {price,10:F2} грн          │");
+            Console.WriteLine($"│ Виробник:    {manufacturer,-30} │");
+            Console.WriteLine($"│ Категорія:   {category,-30} │");
+            Console.WriteLine(new string('─', 50));
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.OutputEncoding = System.Text.Encoding.UTF8;
+            Console.WriteLine("=".PadRight(70, '='));
+            Console.WriteLine("ЛАБОРАТОРНА РОБОТА №5 - ЗАВДАННЯ 4");
+            Console.WriteLine("=".PadRight(70, '='));
+            Console.WriteLine("Демонстрація часткового (partial) та запечатаного (sealed) класу");
+            Console.WriteLine();
+
+            Console.WriteLine("--- СТВОРЕННЯ ОБ'ЄКТІВ З РІЗНИМИ КОНСТРУКТОРАМИ ---");
+            Console.WriteLine();
+
+            Console.WriteLine(">>> 1. Конструктор без параметрів:");
+            MyProduct product1 = new MyProduct();
+            Console.WriteLine();
+
+            Console.WriteLine(">>> 2. Конструктор з 2 параметрами:");
+            MyProduct product2 = new MyProduct("Смартфон", 12999.99);
+            Console.WriteLine();
+
+            Console.WriteLine(">>> 3. Конструктор з 3 параметрами:");
+            MyProduct product3 = new MyProduct("Ноутбук", 35999.99, "Dell");
+            Console.WriteLine();
+
+            Console.WriteLine(">>> 4. Конструктор з 4 параметрами:");
+            MyProduct product4 = new MyProduct("Планшет", 8999.50, "Samsung", "Електроніка");
+            Console.WriteLine();
+
+            Console.WriteLine(">>> 5. Конструктор копіювання (копіюємо product4):");
+            MyProduct product5 = new MyProduct(product4);
+            Console.WriteLine();
+
+            Console.WriteLine();
+            Console.WriteLine("--- ДЕМОНСТРАЦІЯ ВСІХ МЕТОДІВ КЛАСУ ---");
+            Console.WriteLine(new string('=', 70));
+            Console.WriteLine();
+
+            Console.WriteLine("Метод Show() для product2:");
+            product2.Show();
+            Console.WriteLine();
+
+            Console.WriteLine("Метод DisplayInfo() для product3:");
+            product3.DisplayInfo();
+            Console.WriteLine();
+
+            Console.WriteLine("Метод Print() для product4:");
+            product4.Print();
+            Console.WriteLine();
+
+            Console.WriteLine("Метод ShowFullInfo() для product5:");
+            product5.ShowFullInfo();
+            Console.WriteLine();
+
+            Console.WriteLine("--- ДЕМОНСТРАЦІЯ МАСИВУ ОБ'ЄКТІВ ---");
+            Console.WriteLine(new string('=', 70));
+
+            MyProduct[] products = { product1, product2, product3, product4, product5 };
+
+            for (int i = 0; i < products.Length; i++)
+            {
+                Console.WriteLine($"Елемент масиву #{i + 1}:");
+                products[i].ShowFullInfo();
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("--- ПЕРЕВІРКА, ЩО КЛАС Є ЗАПЕЧАТАНИМ (SEALED) ---");
+            Console.WriteLine("Клас MyProduct позначений як 'sealed', тому від нього не можна успадковувати.");
+            Console.WriteLine();
+            Console.WriteLine("Натисніть Enter для завершення...");
+            Console.ReadLine();
+        }
+    }
+}
